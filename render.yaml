@@ -1,0 +1,19 @@
+
+services:
+  - type: web
+    name: emotex-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: WELLNESS_DB
+        value: ./database/wellness_advice.sqlite
+      - key: SECRET_KEY
+        value: change-me-please
+      - key: USE_REAL_TEXT_MODEL
+        value: "false"
+  - type: static
+    name: emotex-frontend
+    buildCommand: echo "Using prebuilt static frontend"
+    publishPath: frontend_enhanced/build
